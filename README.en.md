@@ -1,19 +1,24 @@
-<p align="center"><img src="media/ardutech.png" width="76" alt="ARDUTECH"></p>
-
-# PartBot by ARDUTECH
-
-**Where did I put that ESP32?** Type a part name or ask out loud. A light under the matching drawer shows you where to reach. PartBot Studio shows the compartment if you use dividers.
-
+<p align="right"><a href="README.ar.md"><img src="media/ar.png" height="36" alt="العربية"></a></p>
+<p align="center"><img src="media/ardutech.png" width="78" alt="ARDUTECH"></p>
+<h1 align="center">PartBot <sup>by ARDUTECH</sup></h1>
+<p align="center"><strong>Find a component by name or voice. Open the drawer that lights up.</strong></p>
 <p align="center">
-<a href="https://github.com/ARDUTECH0/PartBot/raw/refs/heads/main/downloads/PartBot-STL.zip"><img src="media/download.png" height="42" alt="Download STL"></a>
-<a href="print/"><img src="media/models.png" height="42" alt="3D Models"></a>
-<a href="https://www.youtube.com/@ArduTechs"><img src="media/youtube.png" height="42" alt="YouTube"></a>
-<a href="mailto:seifemadat@gmail.com?subject=PartBot"><img src="media/order.png" height="42" alt="Custom Order"></a>
+<a href="https://github.com/ARDUTECH0/PartBot/releases/download/v5.0.0/ARDUTECH-PartBot.exe"><img src="media/windows.png" height="38" alt="Windows x64"></a>
+<a href="https://github.com/ARDUTECH0/PartBot/raw/refs/heads/main/downloads/PartBot-STL.zip"><img src="media/download.png" height="38" alt="Download STL"></a>
+<a href="print/"><img src="media/models.png" height="38" alt="3D Models"></a>
+<a href="https://www.youtube.com/@ArduTechs"><img src="media/youtube.png" height="38" alt="YouTube"></a>
+<a href="mailto:seifemadat@gmail.com?subject=PartBot"><img src="media/order.png" height="38" alt="Custom order"></a>
 </p>
+<p align="center"><img src="media/find.gif" width="640" alt="PartBot drawer lookup"></p>
 
-[العربية](README.md) · [Watch the lookup demo](media/find-a-part.mp4) · [See the build](media/inside-partbot.mp4) · [Request a custom unit](mailto:seifemadat@gmail.com?subject=PartBot)
+## Get started
 
-![PartBot highlighting a drawer on the workbench](media/find.gif)
+| I want to… | Start here |
+| --- | --- |
+| **Try Studio** | [Download PartBot Studio 5.0 for Windows x64](https://github.com/ARDUTECH0/PartBot/releases/download/v5.0.0/ARDUTECH-PartBot.exe). Choose **تجربة بدون جهاز** for demo mode. The desktop interface is in Arabic. |
+| **Buy parts** | [Check the fastener and wiring list](print/Assembly.md). Choose the original controller or the C3 mount before ordering. |
+| **Print the enclosure** | [Download the print pack](https://github.com/ARDUTECH0/PartBot/raw/refs/heads/main/downloads/PartBot-STL.zip) or [browse the models](print/). The 20 STL files include alternatives and test coupons. |
+| **Connect a real unit** | Use a compatible, preprogrammed controller on the same Wi-Fi network. [Release notes and SHA-256](https://github.com/ARDUTECH0/PartBot/releases/tag/v5.0.0). |
 
 ## Prototype footage
 
@@ -55,6 +60,6 @@ Email **[seifemadat@gmail.com](mailto:seifemadat@gmail.com?subject=PartBot)** wi
 
 ---
 
-**Print files** · [Download the STL pack](https://github.com/ARDUTECH0/PartBot/raw/refs/heads/main/downloads/PartBot-STL.zip) or [browse all 18 models and the assembly guide](print/). Start with the logo test and choose one controller mount. [Watch ArduTechs on YouTube](https://www.youtube.com/@ArduTechs).
+Downloads include the Windows application and exported print meshes. Firmware, editable CAD and development sources are not distributed.
 
-Only exported meshes and documentation are provided. Editable CAD, source code, firmware and executables are excluded.
+[العربية](README.ar.md) · [ArduTechs on YouTube](https://www.youtube.com/@ArduTechs)

@@ -1,4 +1,6 @@
-# PartBot • دليل الطباعة | Print guide
+# PartBot • Print guide | دليل الطباعة
+
+**[Fasteners, parts and assembly](Assembly.md) · [المسامير والمكونات وخطوات التجميع](Assembly.ar.md)**
 
 [قناة ArduTechs](https://www.youtube.com/@ArduTechs) · [طلب وحدة جاهزة](mailto:seifemadat@gmail.com?subject=PartBot)
 
@@ -10,6 +12,7 @@
 
 | Folder | STL | Qty | الاستخدام |
 | --- | --- | --- | --- |
+| [Fit-Test](Fit-Test/) | TestBase + TestCap | 1 each | عينة مقاسات المسامير قبل الطباعة |
 | [Body](Body/) | Frame | 1 | جسم الوحدة |
 | [Body](Body/) | Drawer01, Drawer02, Drawer03 | 1 each | ثلاثة أدراج إجمالًا |
 | [Lighting](Lighting/) | LED_Cassette, LED_Bezel | 1 each | حامل الشريط والإطار الأمامي |
