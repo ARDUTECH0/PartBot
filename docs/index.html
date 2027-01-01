@@ -186,7 +186,7 @@ function lights(){trial?.light([...new Set(active.map(p=>p.i))],active.length===
 function listing(){
   $('#list').innerHTML=all().map(p=>`<li class="${active.some(a=>a.i===p.i&&a.k===p.k)?'on':''}"><button type="button" class="row" data-i="${p.i}" data-k="${p.k}"><u style="--c:${C[p.i]}"></u><b><bdi>${esc(p.n)}</bdi></b><small>${t.d} ${p.i+1} · ${t.num} ${p.q}</small></button><button type="button" class="x" data-i="${p.i}" data-k="${p.k}" aria-label="${t.del} ${esc(p.n)}">×</button></li>`).join('')
   $('#read').innerHTML=shown>=0&&!active.length?`<b>${t.d} ${shown+1}</b><span>${t.empty}</span>`:active.length===1?`<b><bdi>${esc(active[0].n)}</bdi></b><span>${t.d} ${active[0].i+1}، ${t.slot} ${active[0].k+1}، ${active[0].q} ${t.pcs}</span>`.replaceAll('،',L==='ar'?'،':','):active.length?`<b><bdi>${active.map(a=>esc(a.n)).join(' + ')}</bdi></b><span>${[...new Set(active.map(a=>t.d+' '+(a.i+1)))].join(' + ')}</span>`:`<b>${t.readAll}</b>`}
-function choose(a){active=a;shown=-1;lights();listing()}
+function choose(a){active=a;shown=-1;lights();listing();const l=$("#list"),r=$("#list .on");if(r)l.scrollTop=r.offsetTop-l.offsetTop-60}
 function search(s){const miss=[],hit=[];for(const q of split(s)){const k=key(q);if(!k)continue;const f=all().filter(p=>key(p.n).includes(k)||(k.length>2&&k.includes(key(p.n))));f.length?hit.push(...f):miss.push(q)}
   const u=hit.filter((p,i)=>hit.findIndex(x=>x.i===p.i&&x.k===p.k)===i);if(u.length)choose(u);const n=new Set(u.map(p=>p.i)).size
   $('#say').textContent=miss.length?t.sNo(miss.join(L==='ar'?'، ':', ')):n>1?t.sHit(n):t.s0;return u.length}
