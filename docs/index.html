@@ -2,161 +2,252 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PartBot | حجز مبدئي</title>
-<meta name="description" content="قول اسم القطعة ودرجها ينوّر. سجّل اهتمامك بـ PartBot من غير أي دفع.">
-<meta name="theme-color" content="#0d4a3b"><link rel="icon" href="ardutech.png">
+<title>PartBot</title>
+<meta name="description" content="قول اسم القطعة، ودرجها ينوّر. PartBot وحدة أدراج ذكية لقطع الإلكترونيات من Ardu Tech.">
+<meta name="theme-color" content="#0a131d"><link rel="icon" href="ardutech.png">
+<meta property="og:title" content="PartBot | Smart drawers for electronic parts"><meta property="og:description" content="Say the part’s name. Its drawer lights up. Try it in 3D and pre-order."><meta property="og:type" content="website"><meta property="og:url" content="https://ardutech0.github.io/PartBot/"><meta property="og:image" content="https://ardutech0.github.io/PartBot/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300..700&display=swap">
 <style>
 @font-face{font-family:Kufi;src:url(400.woff2);font-weight:400;font-display:swap}
 @font-face{font-family:Kufi;src:url(700.woff2);font-weight:700;font-display:swap}
-@font-face{font-family:Kufi;src:url(900.woff2);font-weight:900;font-display:swap}
-:root{--mat:#0d4a3b;--line:#2b6a59;--shell:#eceee9;--face:#f8f9f6;--edge:#cdd2ca;--ink:#14231e;--soft:#4b5b54;--gold:#f4b903;--pink:#ff3f74;--blue:#39a5f5}
+:root{--night:#0a131d;--panel:#121f2c;--line:#25384a;--fog:#a9bac9;--paper:#f2f4f6;--rule:#d5dce2;--ink:#0f1a24;--soft:#4e5f6e;--gold:#f4b903;--violet:#a96bff;--red:#ff4d6a;--blue:#2fa8ff;--lit:var(--violet)}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--shell);color:var(--ink);font:400 17px/1.75 Kufi,system-ui,sans-serif}
-.w{width:min(1120px,100% - 40px);margin-inline:auto}
-h1,h2,h3,p{margin:0}h1,h2{font-weight:900;line-height:1.3;text-wrap:balance}
-a{color:inherit}bdi{unicode-bidi:isolate}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.hero{background-color:var(--mat);color:#fff;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;padding-bottom:72px}
-.bar{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}.brand img{width:38px;height:38px}
-.lang{font:inherit;font-weight:700;color:#fff;background:var(--mat);border:1px solid #fff8;border-radius:8px;padding:6px 16px;cursor:pointer}
-.top{display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:center;padding-top:32px}
-h1{font-size:clamp(34px,4.6vw,56px)}
-.lead{margin:18px 0 26px;font-size:19px;max-width:34em;background:var(--mat)}
-.go{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;border-radius:10px;padding:13px 26px}
-.go:hover{background:#ffcb2e}
-.free{display:block;margin-top:14px;font-size:15px;color:#d5e6df;background:var(--mat);width:fit-content}
-.top img{width:100%;height:auto;border-radius:14px;display:block;aspect-ratio:16/10;object-fit:cover}
-section{padding:72px 0 0}
-h2{font-size:clamp(26px,3.2vw,36px)}
-.know{display:grid;grid-template-columns:1fr 1fr;gap:24px 56px;margin-top:28px}
-.know h3{font-size:18px;margin-bottom:8px}.know ul{margin:0;padding-inline-start:20px}.know li{margin:6px 0}
-.pics{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
-figure{margin:0}.pics img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block}figcaption{margin-top:8px;color:var(--soft);font-size:15px}
-.sub{color:var(--soft);margin-top:10px;max-width:46em}
-.unit{margin-top:30px;background:#fff;border-radius:24px;padding:18px;box-shadow:0 1px 0 var(--edge),0 24px 50px -30px #14231e66}
-.drawer{border:0;margin:0;min-width:0;padding:0}
-.drawer+.drawer{margin-top:16px}
-.front{background:var(--face);border:1px solid var(--edge);border-radius:14px 14px 6px 6px;padding:26px}
-legend{float:inline-start;width:100%;font-weight:900;font-size:21px;margin-bottom:16px;padding:0}legend+*{clear:both}
-.led{height:12px;margin-top:5px;border-radius:4px 4px 10px 10px;background:#d9ddd6;transition:background .35s,box-shadow .35s}
-.lit .led{background:var(--c);box-shadow:0 5px 22px var(--c)}
-.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
-.opt{position:relative;display:block;cursor:pointer}
-.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opt span{display:block;height:100%;border:2px solid var(--edge);border-radius:12px;padding:14px 16px;background:#fff}
-.opt b,.opt small,.opt strong{display:block}.opt small{color:var(--soft);font-size:14.5px;line-height:1.6}.opt strong{font-size:22px;margin-top:4px}
-.opt:hover span{border-color:#8fa198}.opt input:checked+span{border-color:var(--mat);background:#e9f3ef}
-.opt input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
-.where{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.where .opt span{padding:8px 20px;font-weight:700}
-.note{font-size:15px;color:var(--soft);margin-top:14px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.fields label,.limit{display:block;font-weight:700}.limit{margin-top:16px;max-width:320px}
-input[type=text],input[type=number],textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;color:var(--ink);background:#fff;border:1px solid #87968e;border-radius:10px;padding:11px 13px}
-textarea{min-height:96px;resize:vertical}.wide{grid-column:1/-1}
-.end{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
-button.send,button.copy{font:inherit;font-weight:700;border-radius:10px;padding:13px 26px;cursor:pointer;border:2px solid var(--ink)}
-.send{background:var(--ink);color:#fff}.send:hover{background:var(--mat);border-color:var(--mat)}.copy{background:transparent;color:var(--ink)}
-#msg{margin-top:14px;font-weight:700;min-height:1.8em}#msg.bad{color:#b3123f}
-#raw{direction:inherit;min-height:210px}
-footer{margin-top:72px;padding:26px 0;border-top:1px solid var(--edge);font-size:15px;color:var(--soft)}footer .w{display:flex;gap:10px 26px;flex-wrap:wrap}
-@media(max-width:800px){.top,.know,.fields,.pics{grid-template-columns:1fr}.top{gap:30px;padding-top:12px}.hero{padding-bottom:44px}section{padding-top:52px}.unit{padding:10px;border-radius:18px}.front{padding:20px 16px}.end button{width:100%}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:#fff;font:300 17px/1.85 Alexandria,Kufi,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{width:min(1240px,100% - 48px);margin-inline:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}h1,h2,h3{font-weight:600;line-height:1.35;text-wrap:balance}
+h2{font-size:clamp(28px,3.7vw,48px)}h3{font-size:19px}b,strong{font-weight:600}
+.sub{margin-top:16px;max-width:38em;font-size:18px;color:var(--fog);text-wrap:pretty}
+a{color:inherit}bdi{unicode-bidi:isolate}img,video{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.light{background:var(--paper);color:var(--ink)}.light .sub{color:var(--soft)}
+section{padding-block:clamp(80px,10vw,144px)}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);font-weight:600;text-decoration:none;border:0;border-radius:12px;padding:13px 30px}.btn:hover{background:#ffd043}
+.link{font-weight:400;text-underline-offset:7px;text-decoration-color:#ffffff66}
+nav{position:fixed;inset:0 0 auto;z-index:20;background:var(--night)}
+nav .w{display:flex;align-items:center;gap:30px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;text-decoration:none;margin-inline-end:auto}.brand img{width:32px;height:32px}
+nav .l{font-size:14.5px;text-decoration:none;color:var(--fog)}nav .l:hover{color:#fff}.lang{background:none;border:0;font-size:14.5px;padding:8px}nav .btn{padding:6px 18px;font-size:14.5px;border-radius:9px}
+.view{position:relative}.view canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}.view canvas:active{cursor:grabbing}
+.ask,.read,.tools{z-index:1}.view .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.view.live .poster{display:none}
+.hero{position:relative;min-height:min(100svh,940px);padding-top:64px;overflow:hidden;display:grid;align-items:center}
+.hero:before,.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(46% 52% at var(--gx,32%) 62%,var(--lit),transparent 72%);opacity:.17;transition:--lit .8s}
+.hero .w{position:relative;display:grid;grid-template-columns:5fr 7fr;gap:12px;align-items:center}
+h1{font-size:clamp(38px,5.1vw,70px);line-height:1.28}
+.hero .sub{font-size:clamp(17px,1.5vw,20px)}
+.cta{display:flex;gap:14px 28px;align-items:center;flex-wrap:wrap;margin-top:34px}
+#hero3d{height:min(70vh,640px);margin-inline-end:-60px}
+.ask{position:absolute;inset-inline:0;bottom:3%;margin-inline:auto;width:fit-content;max-width:100%;display:flex;gap:14px;align-items:center;background:#0e1a26e6;border:1px solid var(--line);border-radius:99px;padding:9px 22px;font-size:16px;pointer-events:none}
+.ask i{display:flex;gap:3px;align-items:center;height:18px}.ask i s{width:3px;height:100%;border-radius:3px;background:var(--lit);animation:talk 1s ease-in-out infinite alternate}.ask i s:nth-child(2){animation-delay:-.4s}.ask i s:nth-child(3){animation-delay:-.75s}.ask i s:nth-child(4){animation-delay:-.2s}
+.ask em{font-style:normal;color:var(--fog)}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.stage{position:relative;overflow:hidden;--gx:36%;background:#0c1722}.stage .w{position:relative}
+.try{display:grid;grid-template-columns:minmax(330px,4fr) 8fr;margin-top:44px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--night)}
+.pane{background:var(--panel);padding:24px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.field{display:flex;gap:8px;margin-top:8px}.field input{flex:1;min-width:0;background:var(--night);border:1px solid #3a5168;border-radius:10px;padding:9px 13px}.field input::placeholder{color:#8da0b1}
+.field button{border:0;border-radius:10px;padding:9px 16px;font-weight:600;background:#fff;color:var(--ink);white-space:nowrap}.field button.mic{background:#22364a;color:#fff;padding:9px 12px}.mic.on{background:var(--red)!important}.mic svg{display:block}
+.pane label{font-weight:600;font-size:15px}.pane p{font-size:14.5px;color:var(--fog)}
+.list{list-style:none;padding:0;overflow:auto;max-height:330px;margin-inline:-8px}
+.list li{display:flex;align-items:center;border-radius:10px}.list li.on{background:#1d3043}
+.list .row{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;text-align:start;padding:8px}
+.list .row u{flex:none;width:9px;height:24px;border-radius:3px;background:var(--c);text-decoration:none}.list .row b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}.list .row small{margin-inline-start:auto;color:var(--fog);white-space:nowrap;font-size:13.5px}
+.list .x{background:none;border:0;color:var(--fog);padding:6px 12px;font-size:18px;line-height:1}.list .x:hover{color:#fff}
+#try3d{min-height:600px}
+.read{position:absolute;inset-inline-start:22px;top:20px;pointer-events:none;max-width:calc(100% - 44px)}.read{background:#0e1a26eb;border:1px solid var(--line);border-radius:14px;padding:8px 18px 10px;font-size:15px}:root[dir=ltr] .hero{--gx:68%}:root[dir=ltr] .stage{--gx:64%}#hero3d canvas{mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 7%,#000 88%,transparent);mask-composite:intersect}.read b{display:block;font-size:26px;line-height:1.4}.read span{color:var(--fog)}
+.tools{position:absolute;inset-inline:22px;bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--fog)}
+.sw{display:flex;gap:10px}.sw button{width:30px;height:30px;border-radius:50%;border:2px solid #0a131d;box-shadow:0 0 0 1px #5d7387;background:var(--s)}.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold)}
+.real{display:grid;grid-template-columns:8fr 4fr;gap:16px;margin-top:44px}.real video,.real img{width:100%;height:100%;object-fit:cover;border-radius:16px}.real video{aspect-ratio:16/10;background:#000}.real div{display:grid;gap:16px;min-height:0}.real div img{min-height:0}
+.boom{height:300vh}.stick{position:sticky;top:64px;height:calc(100svh - 64px);display:grid;grid-template-columns:4fr 7fr;gap:30px;align-items:center}#inside{padding-block:0}
+#boom3d{height:min(80vh,700px)}
+.steps{list-style:none;padding:0;margin-top:34px}.steps li{padding-block:16px;padding-inline-start:22px;border-inline-start:3px solid var(--rule);opacity:.4;transition:opacity .3s,border-color .3s}.steps li.on{opacity:1;border-color:var(--c)}.steps p{color:var(--soft);font-size:16px;margin-top:4px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:44px 28px;margin-top:52px}.shots figure:first-child{grid-column:1/-1}
+.shots button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#111b26;cursor:zoom-in}.shots img{width:100%;height:auto}.shots .crop img{aspect-ratio:16/10;object-fit:cover;object-position:50% 0}.shots .fit img{aspect-ratio:16/10;object-fit:contain;padding:18px}
+figcaption{margin-top:16px}figcaption h3{display:flex;gap:12px;align-items:center;flex-wrap:wrap}figcaption p{color:var(--fog);font-size:16px;margin-top:4px;max-width:44em}
+.tag{font-size:13px;font-weight:400;border:1px solid var(--gold);color:var(--gold);border-radius:6px;padding:0 9px}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:94vh}dialog img{max-width:96vw;max-height:94vh;border-radius:14px}dialog::backdrop{background:#050a10e6}
+.size{display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:center}#size3d{height:600px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:32px}.pick button{background:#fff;border:1.5px solid var(--rule);border-radius:12px;padding:12px 4px;line-height:1.5}.pick button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}.pick b{display:block;font-size:24px}.pick span{font-size:14px}
+.price{margin-top:28px;font-size:40px;font-weight:600;line-height:1.4}.dim{font-size:16px;color:var(--soft)}.note{font-size:14.5px;color:var(--soft);margin-top:12px;max-width:42em}
+dl{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;margin-top:36px}dl div{display:flex;justify-content:space-between;gap:24px;padding:15px 0;border-bottom:1px solid var(--rule)}dt{color:var(--soft)}dd{font-weight:600;text-align:end}
+.road{list-style:none;padding:0;margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr)}.road li{position:relative;border-top:2px solid var(--line);padding-top:24px;padding-inline-end:28px}.road li:before{content:"";position:absolute;top:-8px;inset-inline-start:0;width:14px;height:14px;border-radius:50%;background:var(--night);border:2px solid #587088}.road li.ok{border-color:var(--gold)}.road li.ok:before{background:var(--gold);border-color:var(--gold)}.road p{color:var(--fog);font-size:15.5px;margin-top:6px}
+.fund{margin-top:56px}
+.order{display:grid;grid-template-columns:4fr 7fr;gap:64px;align-items:start}
+.how{padding-inline-start:0;list-style:none;margin-top:36px;counter-reset:a}.how li{counter-increment:a;display:flex;gap:16px;padding:14px 0}.how li:before{content:counter(a);flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600}
+form.card{background:#fff;border-radius:22px;padding:clamp(20px,3vw,38px);box-shadow:0 30px 60px -40px #0f1a2480}
+fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}legend{font-weight:600;padding:0;margin-bottom:10px}
+.opts{display:grid;gap:10px;grid-template-columns:1fr 1fr}.opt{position:relative;display:block}.opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opt span{display:flex;flex-direction:column;height:100%;border:1.5px solid var(--rule);border-radius:12px;padding:12px 16px}.opt small{color:var(--soft);font-size:14px}.opt strong{margin-top:auto}.opt:hover span{border-color:#8698a7}.opt input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#f5f8fa}.opt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two label{font-weight:600;font-size:15.5px}.two .all{grid-column:1/-1}
+.card input:not([type=radio]),.card textarea{display:block;width:100%;margin-top:6px;font-weight:300;background:#fff;border:1px solid #8495a4;border-radius:10px;padding:11px 14px}.card textarea{min-height:110px;resize:vertical}
+.end{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#22364a}.btn.ghost{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+#msg{margin-top:14px;font-weight:600;min-height:1.85em}#msg.bad{color:#b4133a}
+.faq{margin-top:30px}.faq details{border-bottom:1px solid var(--rule)}.faq summary{padding:18px 0;font-weight:600;cursor:pointer}.faq p{padding-bottom:20px;color:var(--soft);max-width:48em}
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:14.5px;color:var(--fog)}footer .w{display:flex;gap:10px 28px;flex-wrap:wrap}
+@media(max-width:900px){.w{width:calc(100% - 36px)}nav .l{display:none}nav .w{gap:8px}
+.hero{min-height:0;padding-bottom:28px;--gx:50%}.hero .w{grid-template-columns:1fr;padding-top:34px}#hero3d{height:330px;margin:0}.ask{font-size:14.5px;padding:7px 16px;white-space:nowrap}
+.try,.real,.size,.order,dl,.two,.shots{grid-template-columns:1fr}.try .view{order:-1}#try3d{min-height:400px}.read b{font-size:21px}.tools>span{max-width:60%}.list{max-height:260px}.pane{padding:18px}
+.real div{grid-template-columns:1fr 1fr}.boom{height:280vh}.stick{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:4px;padding-block:24px}.stick>div:first-child{display:contents}#boom3d{order:1;height:auto;align-self:stretch}.steps{order:2;margin:0}.stick .sub{display:none}.steps li{display:none}.steps li.on{display:block;min-height:140px}
+#size3d{height:400px;order:-1}.size{gap:10px}.order{gap:36px}.road{grid-template-columns:1fr}.road li{border-top:0;border-inline-start:2px solid var(--line);padding:0 24px 30px}.road li:before{top:5px;inset-inline-start:-8px}.end .btn{width:100%}}
+@media(max-width:420px){.opts{grid-template-columns:1fr}.opts.short{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.boom{height:auto}.stick{position:static;height:auto;padding-block:80px}.steps li,.steps li.on{display:block;opacity:1}}
+.no3d .boom{height:auto}.no3d .stick{position:static;height:auto;padding-block:80px;grid-template-columns:1fr}.no3d .steps li{display:block;opacity:1}.no3d #boom3d,.no3d #size3d{display:none}
 </style>
 </head>
 <body>
-<header class="hero"><div class="w">
-<div class="bar"><div class="brand"><img src="ardutech.png" alt="Ardu Tech"><bdi>PartBot</bdi></div><button class="lang" id="lang" type="button"></button></div>
-<div class="top"><div>
-<h1 data-t="h1"></h1><p class="lead" data-t="lead"></p>
-<a class="go" href="#reserve" data-t="go"></a><span class="free" data-t="free"></span>
-</div><img src="workbench.jpg" width="1280" height="720" data-alt="alt1" alt=""></div>
-</div></header>
-<main class="w">
-<section><h2 data-t="knowH"></h2>
-<div class="know"><div><h3 data-t="doesH"></h3><ul data-l="does"></ul></div><div><h3 data-t="notH"></h3><ul data-l="not"></ul></div></div>
-<div class="pics"><figure><img src="divider.jpg" loading="lazy" data-alt="cap1" alt=""><figcaption data-t="cap1"></figcaption></figure><figure><img src="diffuser.jpg" loading="lazy" data-alt="cap2" alt=""><figcaption data-t="cap2"></figcaption></figure></div>
-</section>
-<section id="reserve"><h2 data-t="resH"></h2><p class="sub" data-t="resP"></p>
-<form class="unit" id="form" novalidate>
-<fieldset class="drawer" id="d1" style="--c:var(--pink)"><div class="front"><legend data-t="q1"></legend>
-<div class="where"><label class="opt"><input type="radio" name="where" value="eg"><span data-t="eg"></span></label><label class="opt"><input type="radio" name="where" value="out"><span data-t="out"></span></label></div>
-<div class="opts" id="plans"></div><p class="note" id="planNote"></p></div><div class="led"></div></fieldset>
-<fieldset class="drawer" id="d2" style="--c:var(--gold)"><div class="front"><legend data-t="q2"></legend><div class="opts" id="react"></div>
-<label class="limit" id="limitBox" hidden><span id="limitL"></span><input type="number" id="limit" min="1" inputmode="numeric"></label></div><div class="led"></div></fieldset>
-<fieldset class="drawer" id="d3" style="--c:var(--blue)"><div class="front"><legend data-t="q3"></legend>
-<div class="fields"><label><span data-t="name"></span><input type="text" id="name" autocomplete="name" maxlength="80"></label><label><span data-t="place"></span><input type="text" id="place" maxlength="80"></label><label class="wide"><span data-t="extra"></span><textarea id="extra" maxlength="600"></textarea></label></div>
-<div class="end"><button class="send" data-t="send"></button><button class="copy" type="button" id="copy" data-t="copy"></button></div>
-<p id="msg" role="status"></p><textarea id="raw" readonly hidden aria-label="message"></textarea><p class="note" data-t="privacy"></p></div><div class="led"></div></fieldset>
-</form></section>
+<nav><div class="w"><a class="brand" href="#top"><img src="ardutech.png" alt="Ardu Tech"><bdi>PartBot</bdi></a><a class="l" href="#try" data-t="nTry"></a><a class="l" href="#inside" data-t="nIn"></a><a class="l" href="#app" data-t="nApp"></a><a class="l" href="#sizes" data-t="nSize"></a><a class="l" href="#status" data-t="nRoad"></a><button class="lang" id="lang" type="button"></button><a class="btn" href="#order" data-t="nGo"></a></div></nav>
+<header class="hero" id="top"><div class="w"><div><h1 data-t="h1"></h1><p class="sub" data-t="lead"></p><div class="cta"><a class="btn" href="#order" data-t="go"></a><a class="link" href="#try" data-t="tryGo"></a></div></div>
+<div class="view" id="hero3d"><img class="poster" src="hero.webp" data-alt="altHero" alt=""><div class="ask"><i aria-hidden="true"><s></s><s></s><s></s><s></s></i><b id="askQ"></b><em id="askA"></em></div></div></div></header>
+<main>
+<section class="stage" id="try"><div class="w"><h2 data-t="tryH"></h2><p class="sub" data-t="tryP"></p>
+<div class="try"><div class="pane">
+<form id="find"><label for="q" data-t="qL"></label><div class="field"><input id="q" type="text" autocomplete="off" dir="auto"><button type="button" class="mic" id="mic" hidden><svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2" width="7" height="12" rx="3.5"/><path d="M3 11a7 7 0 0 0 14 0M10 18v4"/></svg></button><button data-t="qB"></button></div></form>
+<form id="adder"><label for="a" data-t="aL"></label><div class="field"><input id="a" type="text" autocomplete="off" dir="auto"><button data-t="aB"></button></div></form>
+<p id="say" role="status"></p><ul class="list" id="list"></ul></div>
+<div class="view" id="try3d"><div class="read" id="read"></div><div class="tools"><span data-t="hint"></span><div class="sw" id="sw"></div></div></div></div></div></section>
+<section><div class="w"><h2 data-t="realH"></h2><p class="sub" data-t="realP"></p>
+<div class="real"><video src="real.mp4" poster="real.jpg" id="vid" muted loop playsinline controls preload="none"></video><div><img src="divider.jpg" loading="lazy" data-alt="cap1" alt=""><img src="diffuser.jpg" loading="lazy" data-alt="cap2" alt=""></div></div><p class="cta"><a class="link" href="https://youtu.be/d22vNJUgMBU" data-t="watch"></a></p></div></section>
+<section class="light" id="inside"><div class="boom" id="boom"><div class="w stick"><div><h2 data-t="inH"></h2><p class="sub" data-t="inP"></p><ol class="steps" id="steps"></ol></div><div class="view" id="boom3d"></div></div></div></section>
+<section id="app"><div class="w"><h2 data-t="appH"></h2><p class="sub" data-t="appP"></p><div class="shots" id="shots"></div></div></section>
+<section class="light" id="sizes"><div class="w size"><div><h2 data-t="szH"></h2><p class="sub" data-t="szP"></p><div class="pick" id="pick"></div><p class="price" id="price"></p><p class="dim" id="dim"></p><p class="note" data-t="szN"></p></div><div class="view" id="size3d"></div></div>
+<div class="w" style="padding-top:clamp(56px,7vw,96px)"><h2 data-t="spH"></h2><dl id="spec"></dl></div></section>
+<section id="status"><div class="w"><h2 data-t="roadH"></h2><p class="sub" data-t="roadP"></p><ol class="road" id="road"></ol><p class="fund"><a class="link" id="fund"></a></p></div></section>
+<section class="light" id="order"><div class="w order"><div><h2 data-t="orH"></h2><p class="sub" data-t="orP"></p><ol class="how" id="how"></ol></div>
+<form class="card" id="form" novalidate>
+<fieldset><legend data-t="whereL"></legend><div class="opts short" id="where"></div></fieldset>
+<fieldset><legend data-t="planL"></legend><div class="opts" id="plans"></div><p class="note" id="planNote"></p></fieldset>
+<div class="two"><label><span data-t="qty"></span><input id="qty" type="number" min="1" max="999" value="1" inputmode="numeric"></label><label><span data-t="name"></span><input id="name" type="text" autocomplete="name" maxlength="80"></label><label><span data-t="contact"></span><input id="contact" type="text" maxlength="100" dir="auto"></label><label><span data-t="place"></span><input id="place" type="text" maxlength="80"></label><label class="all"><span data-t="extra"></span><textarea id="extra" maxlength="800"></textarea></label></div>
+<div class="end"><button class="btn dark" data-t="send"></button><button class="btn ghost" type="button" id="copy" data-t="copy"></button></div><p id="msg" role="status"></p><textarea id="raw" readonly hidden aria-label="message"></textarea><p class="note" data-t="privacy"></p></form></div>
+<div class="w" style="padding-top:clamp(64px,8vw,110px)"><h2 data-t="faqH"></h2><div class="faq" id="faq"></div></div></section>
 </main>
-<footer><div class="w"><a href="https://youtu.be/d22vNJUgMBU" data-t="watch"></a><a href="https://github.com/ARDUTECH0/PartBot">GitHub</a><a href="https://www.youtube.com/@ArduTechs">Ardu Tech</a></div></footer>
+<footer><div class="w"><bdi>PartBot by Ardu Tech</bdi><a href="https://www.youtube.com/@ArduTechs">YouTube</a><a href="https://github.com/ARDUTECH0/PartBot">GitHub</a><a href="mailto:seifemadat@gmail.com"><bdi>seifemadat@gmail.com</bdi></a></div></footer>
+<dialog id="zoom"><img alt=""></dialog>
 <script>
-const MAIL='seifemadat@gmail.com'
+const MAIL='seifemadat@gmail.com',C=['#a96bff','#ff4d6a','#2fa8ff']
 const T={
-ar:{title:'PartBot | حجز مبدئي',other:'English',
-h1:'قول اسم القطعة، ودرجها ينوّر.',lead:'PartBot وحدة أدراج لقطع الإلكترونيات. اكتب اسم القطعة أو قوله، والدرج اللي هي فيه ينوّر.',
-go:'سجّل حجز مبدئي',free:'من غير دفع، ومن غير التزام.',alt1:'نموذج PartBot بتلات أدراج وشريط إضاءة على ترابيزة الشغل',
-knowH:'إيه اللي هيوصلك؟',doesH:'بيعمل إيه',notH:'مهم تعرفه قبل الحجز',
-does:['كل وحدة فيها ٣ أدراج، مقاسها ٢١٢ × ٩٥ × ٧٦ مم من غير علبة الكنترول الخلفية.','بتبحث بالكتابة أو بالصوت من برنامج على ويندوز، والأمر بيوصل بالواي فاي.','البرنامج بيسجّل مكان كل قطعة وكميتها، وبيقرا قائمة المكونات من EasyEDA ويطلّع النواقص.','تقدر تقسّم الدرج من جوّه لخانات.'],
-not:['المشروع لسه نموذج أولي، ومفيش ميعاد تسليم محدد.','الدرج بينوّر وإنت بتفتحه بإيدك.','مفيش حساس بيعدّ القطع، إنت اللي بتأكد الكمية.','واجهة البرنامج بالعربي بس دلوقتي.','مصدر الكهرباء ٥ فولت والشحن مش داخلين في السعر.'],
-cap1:'تقسيم الدرج من جوّه',cap2:'تركيب ناشر الإضاءة',
-resH:'احجز مكانك',resP:'تلات أسئلة، وكل إجابة بتنوّر درج. ده تسجيل اهتمام مش طلب شراء، والأسعار مبدئية وممكن تتغيّر.',
-q1:'عايز أنهي نسخة؟',eg:'جوّه مصر',out:'برّه مصر',
-q2:'لو نزل بالسعر ده، هتعمل إيه؟',q3:'نكلّمك إزاي؟',name:'الاسم',place:'المدينة والبلد',extra:'محتاج حاجة معينة؟ (اختياري)',
-send:'افتح رسالة الحجز',copy:'انسخ الرسالة',privacy:'الزرار بيفتح رسالة جاهزة في برنامج الإيميل عندك، وإنت اللي بتبعتها. الصفحة نفسها مش بتحفظ أي بيانات.',watch:'شوف الحلقة',
-pick:'اختار المكان الأول عشان الأسعار تظهر.',noteEg:'السعر بالجنيه لوحدة مطبوعة ومتجمّعة وجاهزة.',noteOut:'السعر بالدولار لوحدة ٣ أدراج. الشحن بيتحسب حسب البلد.',
-react:[['yes','هشتريه','السعر مناسب ليّا'],['maybe','لسه بفكّر','مهتم، بس مش متأكد'],['high','السعر عالي عليّا','هشتريه لو أقل']],
-limit:c=>'أقصى سعر تدفعه ('+c+')',cur:{eg:'جنيه',out:'دولار'},
-plans:{eg:[['3','٣ أدراج','وحدة واحدة','2,300 جنيه'],['6','٦ أدراج','وحدتين على بوردة واحدة','3,650 جنيه'],['9','٩ أدراج','٣ وحدات على بوردة واحدة','5,050 جنيه'],['12','١٢ درج','٤ وحدات على بوردة واحدة','6,400 جنيه']],
-out:[['kit','كيت تجمّعه بنفسك','الإلكترونيات والأسلاك والمسامير، والطباعة عليك','$49'],['unit','وحدة جاهزة','مطبوعة ومتجمّعة','$79']]},
-e1:'اختار المكان والنسخة الأول.',e2:'قول لنا رأيك في السعر.',e2b:'اكتب أقصى سعر تدفعه.',e3:'اكتب اسمك والمدينة والبلد.',
-ok:'الرسالة المفروض فتحت في برنامج الإيميل. دوس إرسال عشان الحجز يوصل. لو مفتحتش، انسخ الرسالة وابعتها على '+MAIL,copied:'اتنسخت. ابعتها على '+MAIL,manual:'انسخ النص ده وابعته على '+MAIL,
-sub:'حجز مبدئي PartBot',m:['النسخة','رأيي في السعر','أقصى سعر','الاسم','المكان','ملاحظات']},
-en:{title:'PartBot | Reserve interest',other:'العربية',
-h1:'Say the part’s name. Its drawer lights up.',lead:'PartBot is a drawer unit for electronic parts. Type or say the name of a part, and the drawer it lives in lights up.',
-go:'Register your interest',free:'No payment and no commitment.',alt1:'Three-drawer PartBot prototype with its light bars on, on a workbench',
-knowH:'What you would get',doesH:'What it does',notH:'Good to know first',
-does:['Each unit has 3 drawers and measures 212 × 95 × 76 mm, not counting the controller box at the back.','You search by typing or by voice in a Windows app. The app reaches the unit over Wi-Fi.','The app records where each part is and how many you have. It also reads an EasyEDA parts list and shows what is missing.','Drawers can be split into compartments.'],
-not:['This is a prototype, and there is no delivery date yet.','The drawer lights up. You open it by hand.','No sensor counts the parts. You confirm quantities yourself.','The app interface is in Arabic only for now.','The 5 V power supply and shipping are not included in the price.'],
-cap1:'Splitting a drawer into compartments',cap2:'Fitting the light diffuser',
-resH:'Save your place',resP:'Three questions, and each answer lights a drawer. This registers interest, it is not an order. Prices are provisional and may change.',
-q1:'Which version do you want?',eg:'In Egypt',out:'Outside Egypt',
-q2:'If it launched at this price, what would you do?',q3:'How do we reach you?',name:'Name',place:'City and country',extra:'Need something specific? (optional)',
-send:'Open reservation email',copy:'Copy the message',privacy:'The button opens a ready-made message in your email app, and you send it. This page does not store any data.',watch:'Watch the episode',
-pick:'Choose where you are to see prices.',noteEg:'Price in Egyptian pounds for a printed, assembled unit.',noteOut:'Price in US dollars for a 3-drawer unit. Shipping depends on your country.',
-react:[['yes','I would buy it','The price works for me'],['maybe','Still thinking','Interested, not sure yet'],['high','Too expensive for me','I would buy it for less']],
-limit:c=>'The most you would pay ('+c+')',cur:{eg:'EGP',out:'USD'},
-plans:{eg:[['3','3 drawers','One unit','EGP 2,300'],['6','6 drawers','Two units, one controller','EGP 3,650'],['9','9 drawers','Three units, one controller','EGP 5,050'],['12','12 drawers','Four units, one controller','EGP 6,400']],
-out:[['kit','Build-it-yourself kit','Electronics, wiring and screws. You print the parts','$49'],['unit','Ready unit','Printed and assembled','$79']]},
-e1:'Choose where you are and a version first.',e2:'Tell us what you think of the price.',e2b:'Enter the most you would pay.',e3:'Enter your name, city and country.',
-ok:'Your email app should now be open. Press send so the reservation reaches us. If it did not open, copy the message and send it to '+MAIL,copied:'Copied. Send it to '+MAIL,manual:'Copy this text and send it to '+MAIL,
-sub:'PartBot reservation',m:['Version','Price reaction','Most I would pay','Name','Place','Notes']}}
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
-let L=new URLSearchParams(location.search).get('lang')==='en'?'en':'ar'
+ar:{title:'PartBot | أدراج ذكية لقطع الإلكترونيات',other:'English',
+nTry:'جرّبه',nIn:'من جوّه',nApp:'البرنامج',nSize:'الأحجام',nRoad:'وصلنا لفين',nGo:'احجز',
+h1:'قول اسم القطعة، ودرجها ينوّر.',lead:'PartBot وحدة أدراج لقطع الإلكترونيات، متوصّلة ببرنامج عارف كل قطعة فين وعندك منها كام.',go:'احجز نسختك',tryGo:'جرّبه بقطعك',altHero:'موديل PartBot بتلات أدراج ودرج منوّر',
+ask:[['فين الـ ESP32؟','الدرج 1'],['فين مقاومة 10k؟','الدرج 2'],['فين WS2812B؟','الدرج 3']],
+tryH:'جرّبه بقطعك إنت.',tryP:'اكتب القطع اللي على مكتبك، وشوف كل واحدة هتروح أنهي درج وأنهي خانة.',
+qL:'دوّر على قطعة أو أكتر',qP:'ESP32، مقاومة',qB:'نوّر',aL:'ضيف قطعك',aP:'NE555، LM358، USB-C',aB:'ضيف',mic:'قول اسم القطعة',
+s0:'افصل بين الأسماء بفاصلة. لو عايز تكتب الكمية: LM358 x5',sAdd:n=>'اتضاف '+n+'. دوس على أي قطعة عشان درجها يفتح.',sFull:'الأدراج التلاتة اتملت (12 خانة). امسح قطعة أو اختار وحدة أكبر.',sNo:q=>'مفيش «'+q+'» في الأدراج. ضيفها من الخانة اللي تحت.',sHit:n=>n+' أدراج منوّرة.',sMic:'سامعك، قول اسم القطعة.',sMicNo:'مسمعتش كويس. جرّب تاني أو اكتب الاسم.',sDup:'القطع دي موجودة بالفعل.',
+d:'الدرج',slot:'الخانة',num:'العدد',pcs:'قطعة',empty:'الدرج فاضي',del:'امسح',readAll:'اختار قطعة',hint:'اسحب عشان تلف. الفتح هنا للتوضيح، والدرج بيتفتح بالإيد.',fin:['رمادي','أبيض'],
+items:[['ESP32',8],['مقاومة 10k',64],['WS2812B',12],['NE555',10],['100nF',40],['USB-C',6]],
+realH:'النموذج الحقيقي شغال.',realP:'تصوير من غير خدع على ترابيزة الشغل: القطعة تتطلب، درجها ينوّر، وتتاخد بالإيد.',cap1:'تقسيم الدرج من جوّه',cap2:'تركيب ناشر الإضاءة',watch:'اتفرّج على الحلقة كاملة',
+inH:'متصمّم عشان يتفك ويتصلّح.',inP:'كمّل نزول والوحدة هتتفك قدامك.',steps:[['الأدراج','3 أدراج بتتسحب بالإيد، والدرج يتقسّم من جوّه لخانات.'],['شريط الإضاءة','12 لمبة WS2812B، أربعة لكل درج، وقدّامهم ناشر بيوزّع النور.'],['علبة الكنترول','بوردة واي فاي ورا الوحدة بتستقبل الأمر من البرنامج وتنوّر الدرج.']],
+appH:'البرنامج بيفتكر بدالك.',appP:'PartBot Studio بيشتغل على ويندوز وبيكلّم الوحدة بالواي فاي. الصور دي من البرنامج نفسه في وضع التجربة. دوس على أي صورة تكبر.',
+shots:[['app-find','بحث بالاسم أو بالصوت','تكتب اسم القطعة، يطلعلك درجها وخانتها وعددها، والدرج ينوّر.',''],['app-bom','تجهيز بوردة كاملة','ترفع قائمة المكونات من EasyEDA، فيقولك المتاح والناقص وينوّر الأدراج المطلوبة.','crop'],['app-light','إضاءة على مزاجك','لون وسطوع لكل درج، و16 مشهد لوقت الاستعداد.','crop'],['app-ask','مساعد الورشة','تسأله «فين ESP8266» فيرد من المخزون اللي سجّلته.','fit'],['mobile','تطبيق الموبايل','شكل مقترح للتطبيق الجاي.','fit','لسه تصميم']],
+szH:'ابدأ بـ 3 أدراج، وكبّر لحد 12.',szP:'الوحدات بتتركّب فوق بعض، وبوردة واحدة بتشغّلهم كلهم.',dr:['أدراج','أدراج','أدراج','درج'],dim:h=>'المقاس: \u2066212 × 95 × '+h+'\u2069 مم',szN:'سعر مبدئي جوّه مصر لوحدة مطبوعة ومتجمّعة، من غير الشحن ومصدر الكهرباء.',
+spH:'المواصفات',spec:[['مقاس الوحدة','\u2066212 × 95 × 76\u2069 مم'],['مقاس الدرج من برّه','\u206665 × 93 × 48\u2069 مم'],['عدد الأدراج','3 لكل وحدة'],['الإضاءة','12 لمبة WS2812B'],['الاتصال','واي فاي'],['الكنترول','ESP32-C3 SuperMini'],['الكهرباء','5 فولت'],['البرنامج','ويندوز، واجهة عربي'],['البحث','كتابة أو صوت'],['قائمة المكونات','جدول CSV أو Excel']],
+roadH:'وصلنا لفين؟',roadP:'PartBot نموذج أولي شغال، ودي الخطوات لحد أول دفعة.',road:[['نموذج شغال','الوحدة والبرنامج شغالين مع بعض، وظاهرين في الفيديو.',1],['النسخة النهائية','تثبيت البوردة والتصميم واختبار تحمّل للأدراج والإضاءة.'],['تجربة مستخدمين','5 أشخاص يركّبوه ويشغّلوه على مكاتبهم.'],['أول دفعة','حجمها بيتحدد من عدد الحجوزات.']],fund:'مهتم تدعم المشروع أو تشاركنا فيه؟ كلّمنا',fundS:'دعم أو شراكة PartBot',
+orH:'احجز نسختك.',orP:'سيب رسالة بالنسخة اللي عايزها، وإحنا نتواصل معاك بكل التفاصيل.',how:['تبعت الحجز بالنسخة اللي عايزها.','نتواصل معاك ونأكد السعر والشحن والميعاد المتوقع.','نبعتلك تفاصيل التحويل، وتقرر تكمّل ولا لأ.'],
+whereL:'إنت فين؟',planL:'عايز أنهي نسخة؟',eg:'جوّه مصر',out:'برّه مصر',pick:'اختار مكانك عشان النسخ تظهر.',noteEg:'أسعار مبدئية، من غير الشحن ومصدر الكهرباء.',noteOut:'أسعار مبدئية لوحدة 3 أدراج. الشحن حسب البلد.',
+plans:{eg:[['3','3 أدراج','وحدة جاهزة','2,300 جنيه'],['6','6 أدراج','وحدتين على بوردة واحدة','3,650 جنيه'],['9','9 أدراج','3 وحدات على بوردة واحدة','5,050 جنيه'],['12','12 درج','4 وحدات على بوردة واحدة','6,400 جنيه'],['kit','كيت تجمّعه بنفسك','إلكترونيات وأسلاك ومسامير، والطباعة عليك','نبعتلك السعر'],['custom','مقاس مخصوص','اكتب اللي محتاجه في الرسالة','نبعتلك السعر']],out:[['kit','كيت تجمّعه بنفسك','إلكترونيات وأسلاك ومسامير، والطباعة عليك','$49'],['unit','وحدة جاهزة','مطبوعة ومتجمّعة','$79']]},
+qty:'العدد',name:'الاسم',contact:'الموبايل أو الواتساب أو الإيميل',place:'المدينة والبلد',extra:'رسالتك (اختياري)',send:'ابعت الحجز',copy:'انسخ الرسالة',
+privacy:'الزرار بيفتح رسالة جاهزة في برنامج الإيميل عندك وإنت بتبعتها. مفيش دفع على الصفحة، ومش بنحفظ أي بيانات هنا.',
+e1:'اختار مكانك والنسخة الأول.',e2:'اكتب عدد صحيح من 1 لـ 999.',e3:'اكتب اسمك.',e4:'اكتب موبايل أو إيميل نتواصل معاك عليه.',e5:'اكتب المدينة والبلد.',
+ok:'رسالة الحجز اتفتحت في برنامج الإيميل. دوس إرسال عشان توصلنا. لو مفتحتش، انسخ الرسالة وابعتها على '+MAIL,copied:'اتنسخت. ابعتها على '+MAIL,manual:'انسخ النص ده وابعته على '+MAIL,sub:'حجز مسبق PartBot',m:['النسخة','العدد','الاسم','التواصل','المكان','الرسالة'],
+faqH:'أسئلة قبل الحجز',faq:[['هدفع دلوقتي؟','لأ. الحجز رسالة بس. لما نتواصل معاك هتاخد السعر النهائي وتفاصيل التحويل، وبعدها تقرر.'],['هيوصلني إمتى؟','لسه مفيش ميعاد مؤكد، لأن PartBot نموذج أولي. هنقولك الميعاد المتوقع لما نتواصل معاك وقبل أي تحويل.'],['الدرج بيفتح لوحده؟','لأ. الدرج بينوّر وإنت بتفتحه بإيدك. حركة الفتح في الموديل للتوضيح.'],['بيعدّ القطع لوحده؟','لأ، مفيش حساس. البرنامج بيحفظ الكمية اللي إنت سجّلتها.'],['محتاج إنترنت؟','الوحدة والكمبيوتر بيتكلموا على نفس شبكة الواي فاي. البحث بالصوت ممكن يبعت الكلام لخدمة Google، والبحث بالكتابة مش محتاج كده.'],['المقاس شامل العلبة اللي ورا؟','لأ، المقاسات من غير علبة الكنترول الخلفية.']]},
+en:{title:'PartBot | Smart drawers for electronic parts',other:'العربية',
+nTry:'Try it',nIn:'Inside',nApp:'Software',nSize:'Sizes',nRoad:'Status',nGo:'Pre-order',
+h1:'Say the part’s name. Its drawer lights up.',lead:'PartBot is a drawer unit for electronic parts, linked to an app that knows where each part is and how many you have.',go:'Pre-order yours',tryGo:'Try it with your parts',altHero:'PartBot model with three drawers, one lit',
+ask:[['Where is the ESP32?','Drawer 1'],['Where are the 10k resistors?','Drawer 2'],['Where is the WS2812B?','Drawer 3']],
+tryH:'Try it with your own parts.',tryP:'Type the parts on your desk and see which drawer and compartment each one goes to.',
+qL:'Find one part or several',qP:'ESP32, resistor',qB:'Light up',aL:'Add your parts',aP:'NE555, LM358, USB-C',aB:'Add',mic:'Say a part name',
+s0:'Separate names with commas. To set a quantity: LM358 x5',sAdd:n=>n+' added. Select any part to open its drawer.',sFull:'All three drawers are full (12 compartments). Remove a part or choose a bigger unit.',sNo:q=>'“'+q+'” is not in the drawers. Add it in the field below.',sHit:n=>n+' drawers lit.',sMic:'Listening. Say a part name.',sMicNo:'That was not clear. Try again or type the name.',sDup:'Those parts are already in the drawers.',
+d:'Drawer',slot:'compartment',num:'qty',pcs:'pcs',empty:'This drawer is empty',del:'Remove',readAll:'Choose a part',hint:'Drag to turn. Opening is illustrative here. You open the real drawer by hand.',fin:['Graphite','White'],
+items:[['ESP32',8],['10k resistor',64],['WS2812B',12],['NE555',10],['100nF',40],['USB-C',6]],
+realH:'The real prototype works.',realP:'Filmed on the workbench: a part is requested, its drawer lights up, and it is picked by hand.',cap1:'Splitting a drawer into compartments',cap2:'Fitting the light diffuser',watch:'Watch the full episode (Arabic)',
+inH:'Made to come apart and be repaired.',inP:'Keep scrolling and the unit comes apart.',steps:[['Drawers','Three drawers that slide out by hand. Each can be split into compartments.'],['Light bar','12 WS2812B LEDs, four per drawer, behind a diffuser that spreads the light.'],['Controller box','A Wi-Fi board at the back takes the command from the app and lights the drawer.']],
+appH:'The app remembers for you.',appP:'PartBot Studio runs on Windows and talks to the unit over Wi-Fi. These are screenshots of the app itself in demo mode. Its interface is in Arabic for now. Select an image to enlarge it.',
+shots:[['app-find','Search by name or voice','Type a part name to see its drawer, compartment and count. The drawer lights up.',''],['app-bom','Prepare a whole board','Load a parts list from EasyEDA. The app shows what you have, what is missing, and lights the drawers you need.','crop'],['app-light','Lighting your way','Color and brightness per drawer, plus 16 standby scenes.','crop'],['app-ask','Workshop assistant','Ask where a part is and it answers from the stock you recorded.','fit'],['mobile','Mobile app','A proposed look for what comes next.','fit','Design concept']],
+szH:'Start with 3 drawers. Grow to 12.',szP:'Units stack on top of each other, and one controller runs them all.',dr:['drawers','drawers','drawers','drawers'],dim:h=>'Size: 212 × 95 × '+h+' mm',szN:'Provisional price in Egypt for a printed, assembled unit, without shipping or power supply.',
+spH:'Specifications',spec:[['Unit size','212 × 95 × 76 mm'],['Drawer, outside','65 × 93 × 48 mm'],['Drawers','3 per unit'],['Lighting','12 WS2812B LEDs'],['Connection','Wi-Fi'],['Controller','ESP32-C3 SuperMini'],['Power','5 V'],['App','Windows, Arabic interface'],['Search','Typing or voice'],['Parts list','CSV or Excel']],
+roadH:'Where the project stands',roadP:'PartBot is a working prototype. These are the steps to a first batch.',road:[['Working prototype','The unit and the app run together, as shown in the video.',1],['Final version','Settle the board and design, then endurance-test drawers and lighting.'],['User trial','Five people assemble it and use it at their own desks.'],['First batch','Its size depends on the number of pre-orders.']],fund:'Interested in funding or partnering? Write to us',fundS:'PartBot funding or partnership',
+orH:'Pre-order yours.',orP:'Leave a message with the version you want and we will contact you with every detail.',how:['Send your pre-order with the version you want.','We contact you to confirm price, shipping and expected timing.','We send the payment details, and you decide whether to go ahead.'],
+whereL:'Where are you?',planL:'Which version do you want?',eg:'In Egypt',out:'Outside Egypt',pick:'Choose where you are to see the versions.',noteEg:'Provisional prices, without shipping or power supply.',noteOut:'Provisional prices for a 3-drawer unit. Shipping depends on your country.',
+plans:{eg:[['3','3 drawers','One ready unit','EGP 2,300'],['6','6 drawers','Two units, one controller','EGP 3,650'],['9','9 drawers','Three units, one controller','EGP 5,050'],['12','12 drawers','Four units, one controller','EGP 6,400'],['kit','Build-it-yourself kit','Electronics, wiring and screws. You print the parts','We send the price'],['custom','Custom size','Describe what you need in the message','We send the price']],out:[['kit','Build-it-yourself kit','Electronics, wiring and screws. You print the parts','$49'],['unit','Ready unit','Printed and assembled','$79']]},
+qty:'Quantity',name:'Name',contact:'Phone, WhatsApp or email',place:'City and country',extra:'Your message (optional)',send:'Send pre-order',copy:'Copy the message',
+privacy:'The button opens a ready-made message in your email app, and you send it. There is no payment on this page and it stores no data.',
+e1:'Choose where you are and a version first.',e2:'Enter a whole number from 1 to 999.',e3:'Enter your name.',e4:'Enter a phone number or email we can reach you on.',e5:'Enter your city and country.',
+ok:'Your email app should now show the pre-order. Press send so it reaches us. If it did not open, copy the message and send it to '+MAIL,copied:'Copied. Send it to '+MAIL,manual:'Copy this text and send it to '+MAIL,sub:'PartBot pre-order',m:['Version','Quantity','Name','Contact','Place','Message'],
+faqH:'Before you pre-order',faq:[['Do I pay now?','No. A pre-order is only a message. When we contact you, you get the final price and payment details, and then you decide.'],['When will it ship?','There is no confirmed date, because PartBot is still a prototype. We will tell you the expected timing before any payment.'],['Does the drawer open by itself?','No. It lights up and you open it by hand. The opening motion in the model is illustrative.'],['Does it count parts by itself?','No, there is no sensor. The app keeps the quantity you record.'],['Does it need internet?','The unit and the computer talk over the same Wi-Fi network. Voice search may send speech to a Google service. Typed search does not.'],['Does the size include the box at the back?','No, sizes do not include the rear controller box.']]}}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+let L=new URLSearchParams(location.search).get('lang')==='en'?'en':'ar',t=T[L],size=1,cur=0,hero,trial,sizer,hi=0
+// stock: three drawers, up to four compartments each
+let own=false,stock=[[],[],[]],active=[],shown=-1
+const seed=()=>{stock=[[],[],[]];t.items.forEach(([n,q],i)=>stock[i%3].push({n,q}))}
+const key=s=>s.toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/اي\s?اس\s?بي/g,'esp').replace(/مقاومات/g,'مقاومه').replace(/كيلو/g,'k').replace(/ليدات|ليد/g,'led').replace(/[\s\-_ωΩ]/g,'')
+const split=s=>s.split(/[,،؛;\n]+|\s\+\s/).map(x=>x.trim()).filter(Boolean)
+const all=()=>stock.flatMap((d,i)=>d.map((p,k)=>({...p,i,k})))
+function lights(){trial?.light([...new Set(active.map(p=>p.i))],active.length===1||new Set(active.map(p=>p.i)).size===1?active[0]?.i??-1:-1);if(active[0])$('#try').style.setProperty('--lit',C[active[0].i])}
+function listing(){
+  $('#list').innerHTML=all().map(p=>`<li class="${active.some(a=>a.i===p.i&&a.k===p.k)?'on':''}"><button type="button" class="row" data-i="${p.i}" data-k="${p.k}"><u style="--c:${C[p.i]}"></u><b><bdi>${esc(p.n)}</bdi></b><small>${t.d} ${p.i+1} · ${t.num} ${p.q}</small></button><button type="button" class="x" data-i="${p.i}" data-k="${p.k}" aria-label="${t.del} ${esc(p.n)}">×</button></li>`).join('')
+  $('#read').innerHTML=shown>=0&&!active.length?`<b>${t.d} ${shown+1}</b><span>${t.empty}</span>`:active.length===1?`<b><bdi>${esc(active[0].n)}</bdi></b><span>${t.d} ${active[0].i+1}، ${t.slot} ${active[0].k+1}، ${active[0].q} ${t.pcs}</span>`.replaceAll('،',L==='ar'?'،':','):active.length?`<b><bdi>${active.map(a=>esc(a.n)).join(' + ')}</bdi></b><span>${[...new Set(active.map(a=>t.d+' '+(a.i+1)))].join(' + ')}</span>`:`<b>${t.readAll}</b>`}
+function choose(a){active=a;shown=-1;lights();listing()}
+function search(s){const miss=[],hit=[];for(const q of split(s)){const k=key(q);if(!k)continue;const f=all().filter(p=>key(p.n).includes(k)||(k.length>2&&k.includes(key(p.n))));f.length?hit.push(...f):miss.push(q)}
+  const u=hit.filter((p,i)=>hit.findIndex(x=>x.i===p.i&&x.k===p.k)===i);if(u.length)choose(u);const n=new Set(u.map(p=>p.i)).size
+  $('#say').textContent=miss.length?t.sNo(miss.join(L==='ar'?'، ':', ')):n>1?t.sHit(n):t.s0;return u.length}
+$('#find').onsubmit=e=>{e.preventDefault();$('#q').value.trim()?search($('#q').value):$('#q').focus()}
+$('#adder').onsubmit=e=>{e.preventDefault();const v=split($('#a').value);if(!v.length){$('#a').focus();return}let n=0,full=false,last
+  for(const raw of v){const m=raw.match(/^(.+?)\s*[x×*]\s*(\d{1,5})$/i),name=(m?m[1]:raw).trim().slice(0,40),q=m?+m[2]:1;if(all().some(p=>key(p.n)===key(name)))continue
+    const i=stock.reduce((b,d,j)=>d.length<stock[b].length?j:b,0);if(stock[i].length>3){full=true;break}stock[i].push({n:name,q});last={n:name,q,i,k:stock[i].length-1};n++}
+  if(n){own=true;$('#a').value='';trial?.names(stock.map(d=>d.map(p=>p.n)));choose([last])}$('#say').textContent=full?t.sFull:n?t.sAdd(n):t.sDup}
+$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,k=+b.dataset.k
+  if(b.className==='x'){own=true;stock[i].splice(k,1);trial?.names(stock.map(d=>d.map(p=>p.n)));choose([]);$('#say').textContent=t.s0;($('#list .row')||$('#a')).focus()}
+  else{choose([{...stock[i][k],i,k}]);$(`#list .row[data-i="${i}"][data-k="${k}"]`)?.focus({preventScroll:true})}}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec
+if(SR){$('#mic').hidden=false;$('#mic').onclick=()=>{if(rec){rec.stop();return}rec=new SR();rec.lang=L==='ar'?'ar-EG':'en-US';rec.maxAlternatives=5
+  rec.onstart=()=>{$('#mic').classList.add('on');$('#say').textContent=t.sMic};rec.onresult=e=>{const w=[...e.results[0]].map(x=>x.transcript);const b=w.find(x=>all().some(p=>key(p.n).includes(key(x))||key(x).includes(key(p.n))))||w[0];$('#q').value=b;search(b)}
+  rec.onerror=()=>{$('#say').textContent=t.sMicNo};rec.onend=()=>{rec=null;$('#mic').classList.remove('on')};try{rec.start()}catch{rec=null}}}
+function heroSay(){$('#askQ').textContent=t.ask[hi][0];$('#askA').textContent=t.ask[hi][1];$('#top').style.setProperty('--lit',C[hi]);hero?.light([hi],hi)}
+function step(i){cur=i;$$('#steps li').forEach((x,k)=>x.classList.toggle('on',k===i))}
+function cost(){$('#price').textContent=t.plans.eg[size-1][3];$('#dim').textContent=t.dim(76*size);$$('#pick button').forEach((x,k)=>x.setAttribute('aria-pressed',k+1===size))}
+$('#pick').onclick=e=>{const b=e.target.closest('button');if(b){size=+b.dataset.i;cost();sizer?.units(size)}}
+$('#shots').onclick=e=>{const i=e.target.closest('button')?.querySelector('img');if(!i)return;const z=$('#zoom');z.firstChild.src=i.src;z.firstChild.alt=i.alt;z.showModal()};$('#zoom').onclick=()=>$('#zoom').close()
+let finish='graphite';$('#sw').onclick=e=>{const b=e.target.closest('button');if(b){finish=b.dataset.f;trial?.finish(finish);swatch()}}
+const swatch=()=>$('#sw').innerHTML=['graphite','white'].map((f,i)=>`<button type="button" data-f="${f}" style="--s:${i?'#eef0ec':'#3a4653'}" aria-pressed="${f===finish}" aria-label="${t.fin[i]}" title="${t.fin[i]}"></button>`).join('')
 const val=n=>$('input[name='+n+']:checked')?.value||''
-const opt=(n,[v,a,b,c],on)=>`<label class="opt"><input type="radio" name="${n}" value="${v}"${v===on?' checked':''}><span><b>${a}</b><small>${b}</small>${c?`<strong><bdi>${c}</bdi></strong>`:''}</span></label>`
-function plans(keep){const t=T[L],w=val('where');$('#plans').innerHTML=w?t.plans[w].map(p=>opt('plan',p,keep)).join(''):'';$('#planNote').textContent=w?(w==='eg'?t.noteEg:t.noteOut):t.pick;$('#limitL').textContent=t.limit(t.cur[w||'eg'])}
-function draw(){const t=T[L],p=val('plan'),r=val('react');document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.title=t.title
-$$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$$('[data-alt]').forEach(e=>e.alt=t[e.dataset.alt]);$$('[data-l]').forEach(e=>e.innerHTML=t[e.dataset.l].map(x=>`<li>${x}</li>`).join(''))
-$('#lang').textContent=t.other;$('#lang').lang=L==='ar'?'en':'ar';plans(p);$('#react').innerHTML=t.react.map(x=>opt('react',x,r)).join('');$('#msg').textContent='';$('#raw').hidden=true;light()}
-const ok1=()=>!!val('plan'),ok2=()=>val('react')&&(val('react')!=='high'||+$('#limit').value>0),ok3=()=>$('#name').value.trim()&&$('#place').value.trim()
-function light(){$('#limitBox').hidden=val('react')!=='high';$('#d1').classList.toggle('lit',ok1());$('#d2').classList.toggle('lit',!!ok2());$('#d3').classList.toggle('lit',!!ok3())}
+const opt=(n,[v,a,b,c],on)=>`<label class="opt"><input type="radio" name="${n}" value="${v}"${v===on?' checked':''}><span><b>${a}</b>${b?`<small>${b}</small>`:''}${c?`<strong><bdi>${c}</bdi></strong>`:''}</span></label>`
+function plans(k){const w=val('where');$('#plans').innerHTML=w?t.plans[w].map(p=>opt('plan',p,k)).join(''):'';$('#planNote').textContent=w?(w==='eg'?t.noteEg:t.noteOut):t.pick}
+function draw(){t=T[L];const w=val('where'),p=val('plan');document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.title=t.title
+$$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$$('[data-alt]').forEach(e=>e.alt=t[e.dataset.alt]);$('#lang').textContent=t.other;$('#lang').lang=L==='ar'?'en':'ar'
+$('#q').placeholder=t.qP;$('#a').placeholder=t.aP;$('#mic').setAttribute('aria-label',t.mic);$('#mic').title=t.mic;$('#vid').setAttribute('aria-label',t.realH);$('#say').textContent=t.s0
+if(!own){seed();trial?.names(stock.map(d=>d.map(x=>x.n)));active=active.map(a=>({...stock[a.i][a.k],i:a.i,k:a.k}))}
+listing();swatch();heroSay()
+$('#steps').innerHTML=t.steps.map(([a,b],i)=>`<li style="--c:${C[i]}"><h3>${a}</h3><p>${b}</p></li>`).join('');step(cur)
+$('#shots').innerHTML=t.shots.map(([f,a,b,c,g])=>`<figure><button type="button" class="${c}" aria-label="${a}"><img src="${f}.webp" alt="${a}" loading="lazy" ${c?'':'width="1800" height="1127"'}></button><figcaption><h3>${a}${g?` <span class="tag">${g}</span>`:''}</h3><p>${b}</p></figcaption></figure>`).join('')
+$('#pick').innerHTML=t.dr.map((d,i)=>`<button type="button" data-i="${i+1}"><b>${3*i+3}</b><span>${d}</span></button>`).join('');cost()
+$('#spec').innerHTML=t.spec.map(([a,b])=>`<div><dt>${a}</dt><dd><bdi>${b}</bdi></dd></div>`).join('')
+$('#road').innerHTML=t.road.map(([a,b,c])=>`<li class="${c?'ok':''}"><h3>${a}</h3><p>${b}</p></li>`).join('');$('#fund').textContent=t.fund;$('#fund').href='mailto:'+MAIL+'?subject='+encodeURIComponent(t.fundS)
+$('#how').innerHTML=t.how.map(x=>`<li>${x}</li>`).join('');$('#faq').innerHTML=t.faq.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('')
+$('#where').innerHTML=opt('where',['eg',t.eg],w)+opt('where',['out',t.out],w);plans(p);say('');$('#raw').hidden=true}
 function say(s,bad){$('#msg').textContent=s;$('#msg').className=bad?'bad':''}
-function check(){const t=T[L];let f
-if(!ok1()){say(t.e1,1);f=$(val('where')?'input[name=plan]':'input[name=where]')}
-else if(!val('react')){say(t.e2,1);f=$('input[name=react]')}
-else if(!ok2()){say(t.e2b,1);f=$('#limit')}
-else if(!ok3()){say(t.e3,1);f=$('#name').value.trim()?$('#place'):$('#name')}
-if(f){f.focus();return false}return true}
-function text(){const t=T[L],w=val('where'),p=t.plans[w].find(x=>x[0]===val('plan')),r=t.react.find(x=>x[0]===val('react')),hi=r[0]==='high'
-const v=[p[1]+' | '+p[3]+' | '+t[w],r[1],hi?$('#limit').value+' '+t.cur[w]:'',$('#name').value.trim(),$('#place').value.trim(),$('#extra').value.trim()]
-return t.m.map((k,i)=>v[i]&&k+': '+v[i]).filter(Boolean).join('\n')}
-$('#form').addEventListener('input',e=>{if(e.target.name==='where'){plans();$('#limit').value=''}if(e.target.id!=='raw'){light();say('')}})
-$('#form').onsubmit=e=>{e.preventDefault();if(!check())return;say(T[L].ok);location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(T[L].sub)+'&body='+encodeURIComponent(text().replace(/\n/g,'\r\n'))}
-$('#copy').onclick=async()=>{if(!check())return;try{await navigator.clipboard.writeText(text());say(T[L].copied)}catch{const r=$('#raw');r.hidden=false;r.value=text();r.select();say(T[L].manual)}}
+function check(){const q=+$('#qty').value,v=s=>$(s).value.trim(),c=v('#contact')
+const bad=!val('plan')?[t.e1,val('where')?'input[name=plan]':'input[name=where]']:!(Number.isInteger(q)&&q>0&&q<1000)?[t.e2,'#qty']:!v('#name')?[t.e3,'#name']:!(/\S+@\S+\.\S+/.test(c)||(c.match(/[\d٠-٩]/g)||[]).length>6)?[t.e4,'#contact']:!v('#place')?[t.e5,'#place']:0
+if(bad){say(bad[0],1);$(bad[1]).focus();return false}return true}
+function text(){const w=val('where'),p=t.plans[w].find(x=>x[0]===val('plan')),v=[p[1]+' | '+p[3]+' | '+t[w],$('#qty').value,...['#name','#contact','#place','#extra'].map(s=>$(s).value.trim())];return t.m.map((k,i)=>v[i]&&k+': '+v[i]).filter(Boolean).join('\n')}
+$('#form').addEventListener('input',e=>{if(e.target.name==='where')plans();if(e.target.id!=='raw')say('')})
+$('#form').onsubmit=e=>{e.preventDefault();if(!check())return;say(t.ok);location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(t.sub)+'&body='+encodeURIComponent(text().replace(/\n/g,'\r\n'))}
+$('#copy').onclick=async()=>{if(!check())return;try{await navigator.clipboard.writeText(text());say(t.copied)}catch{const r=$('#raw');r.hidden=false;r.value=text();r.select();say(t.manual)}}
 $('#lang').onclick=()=>{L=L==='ar'?'en':'ar';try{const u=new URL(location);u.searchParams.set('lang',L);history.replaceState(0,'',u)}catch{}draw()}
 draw()
+</script>
+<script type="module">
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
+new IntersectionObserver(e=>{const v=$('#vid');if(calm)return;e.at(-1).isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.4}).observe($('#vid'))
+try{
+const {create}=await import('./scene.js'),many=['ESP32','10kΩ','WS2812B','USB-C','DHT22','TMC2209','NE555','LM358','BME280','100nF','AMS1117','IRLZ44N']
+hero=await create($('#hero3d'),{dark:true,names:many,colors:C,view:[-.5,.27,1],fit:.98,lift:.42});heroSay()
+if(!calm)setInterval(()=>{if(!document.hidden&&scrollY<innerHeight*.8){hi=(hi+1)%3;heroSay()}},4200)
+const later=(id,f)=>new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f()}},{rootMargin:'500px'}).observe($(id))
+later('#try3d',async()=>{trial=await create($('#try3d'),{dark:true,stage:true,finish,names:stock.map(d=>d.map(p=>p.n)),colors:C,view:[-.45,.42,1],fit:1.1,onPick(i){if(stock[i].length)choose([{...stock[i][0],i,k:0}]);else{active=[];shown=i;listing();trial.light([i],i)}}})
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();if(!active.length)choose([{...stock[0][0],i:0,k:0}])}},{threshold:.5}).observe($('#try3d'))})
+later('#boom3d',async()=>{const b=await create($('#boom3d'),{names:many,colors:C,all:true,explode:true,view:[-.62,.42,1],lift:.12,fit:1})
+const go=()=>{const r=$('#boom').getBoundingClientRect(),p=calm?1:Math.min(1,Math.max(0,(64-r.top)/(r.height-innerHeight+64)));b.explode(Math.min(1,p*1.12));const i=p<.3?0:p<.6?1:2;if(i!==cur)step(i)};addEventListener('scroll',go,{passive:true});go()})
+later('#size3d',async()=>{sizer=await create($('#size3d'),{names:many,colors:C,all:true,units:size,view:[.5,.3,1]})})
+}catch(e){console.warn('3D unavailable',e);document.body.classList.add('no3d')}
 </script>
 </body></html>
