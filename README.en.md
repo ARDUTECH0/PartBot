@@ -4,6 +4,13 @@
 
 **Where did I put that ESP32?** Type a part name or ask out loud. A light under the matching drawer shows you where to reach. PartBot Studio shows the compartment if you use dividers.
 
+<p align="center">
+<a href="https://github.com/ARDUTECH0/PartBot/raw/refs/heads/main/downloads/PartBot-STL.zip"><img src="media/download.png" height="42" alt="Download STL"></a>
+<a href="print/"><img src="media/models.png" height="42" alt="3D Models"></a>
+<a href="https://www.youtube.com/@ArduTechs"><img src="media/youtube.png" height="42" alt="YouTube"></a>
+<a href="mailto:seifemadat@gmail.com?subject=PartBot"><img src="media/order.png" height="42" alt="Custom Order"></a>
+</p>
+
 [العربية](README.md) · [Watch the lookup demo](media/find-a-part.mp4) · [See the build](media/inside-partbot.mp4) · [Request a custom unit](mailto:seifemadat@gmail.com?subject=PartBot)
 
 ![PartBot highlighting a drawer on the workbench](media/find.gif)
@@ -48,5 +55,6 @@ Email **[seifemadat@gmail.com](mailto:seifemadat@gmail.com?subject=PartBot)** wi
 
 ---
 
-ARDUTECH project showcase. Source code, firmware, manufacturing files and executable builds are excluded.
+**Print files** · [Download the STL pack](https://github.com/ARDUTECH0/PartBot/raw/refs/heads/main/downloads/PartBot-STL.zip) or [browse all 18 models and the assembly guide](print/). Start with the logo test and choose one controller mount. [Watch ArduTechs on YouTube](https://www.youtube.com/@ArduTechs).
 
+Only exported meshes and documentation are provided. Editable CAD, source code, firmware and executables are excluded.

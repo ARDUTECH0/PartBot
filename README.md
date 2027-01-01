@@ -4,6 +4,13 @@
 
 **«فين الـ ESP32؟»** اكتب اسم القطعة أو اسأل عنها بصوتك. خط الإضاءة تحت الدرج بيدلّك تفتح أنهي واحد، ولو الدرج متقسّم تقدر تشوف رقم الخانة في البرنامج.
 
+<p align="center">
+<a href="https://github.com/ARDUTECH0/PartBot/raw/refs/heads/main/downloads/PartBot-STL.zip"><img src="media/download.png" height="42" alt="تحميل ملفات الطباعة"></a>
+<a href="print/"><img src="media/models.png" height="42" alt="عرض التصميم"></a>
+<a href="https://www.youtube.com/@ArduTechs"><img src="media/youtube.png" height="42" alt="قناة يوتيوب"></a>
+<a href="mailto:seifemadat@gmail.com?subject=PartBot"><img src="media/order.png" height="42" alt="طلب وحدة"></a>
+</p>
+
 [English](README.en.md) · [فيديو البحث](media/find-a-part.mp4) · [فيديو التجميع](media/inside-partbot.mp4) · [اطلب وحدة لمكتبك](mailto:seifemadat@gmail.com?subject=PartBot)
 
 ![انتقال الإضاءة وفتح الدرج يدويًا في النموذج الفعلي](media/find.gif)
@@ -53,5 +60,6 @@
 
 ---
 
-صفحة عرض وتوثيق للمشروع من ARDUTECH. الكود المصدري والفيرموير وملفات التصنيع والتطبيق التنفيذي غير مرفقة.
+**ملفات الطباعة** · [حمّل حزمة STL](https://github.com/ARDUTECH0/PartBot/raw/refs/heads/main/downloads/PartBot-STL.zip) أو [تصفّح الـ١٨ موديل ودليل التركيب](print/). ابدأ بعينة الشعار واختار حامل واحد للكنترول. [تابع قناة ArduTechs على يوتيوب](https://www.youtube.com/@ArduTechs).
 
+الملفات المنشورة نماذج طباعة نهائية ووثائق عرض. ملفات التصميم الأصلية والكود والفيرموير والبرنامج التنفيذي غير مرفقة.
